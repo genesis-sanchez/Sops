@@ -386,3 +386,12 @@
 **dificultad:** pedir el permiso y cancelar los avisos al cambiar un registro.
 
 **solucion:** agregue una clase para programar los avisos y otra para mostrarlos. comprobe la entrega y cancelacion en el emulador.
+
+
+## 1 de diciembre de 2026 - base de datos de salud
+
+**avance:** prepare la entidad de salud, su dao y la tabla en room.
+
+**dificultad:** conservar una sola ficha de salud por mascota.
+
+**solucion:** use el id de la mascota y agregue la migracion a la version 9. compila y la estructura coincide con room. faltan las pantallas.

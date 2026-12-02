@@ -178,3 +178,6 @@ Se preparó la base de los recordatorios, con título, descripción, fecha y hor
 En Recordatorios, **Activar avisos** permite habilitar las notificaciones. Al guardar un recordatorio activo se programa su aviso; al editarlo se actualiza y al desactivarlo o eliminarlo se cancela. Tocar una notificación abre los recordatorios de su mascota. También se recuperan los avisos futuros después de reiniciar el celular.
 
 La hora de entrega puede variar por el ahorro de batería del celular. Se comprobó en el emulador la entrega de un aviso, su cancelación y que los registros inactivos o eliminados no generen notificaciones.
+
+
+Se preparó la tabla de salud para guardar alergias, enfermedades, antecedentes y observaciones. Cada mascota tendrá una sola ficha de salud. Todavía falta conectar el formulario y la consulta.
