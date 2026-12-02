@@ -55,6 +55,7 @@
                 android:id="@+id/btnAlimentacionMascota" style="@style/Widget.Material3.Button.OutlinedButton"
                 android:layout_width="match_parent" android:layout_height="wrap_content"
                 android:minHeight="48dp" android:text="@string/alimentacion_titulo" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnSaludMascota" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/salud_titulo" />
             <com.google.android.material.button.MaterialButton android:id="@+id/btnMedicamentosMascota"
                 style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/medicamentos_titulo" />

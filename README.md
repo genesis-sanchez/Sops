@@ -180,4 +180,4 @@ En Recordatorios, **Activar avisos** permite habilitar las notificaciones. Al gu
 La hora de entrega puede variar por el ahorro de batería del celular. Se comprobó en el emulador la entrega de un aviso, su cancelación y que los registros inactivos o eliminados no generen notificaciones.
 
 
-Se preparó la tabla de salud para guardar alergias, enfermedades, antecedentes y observaciones. Cada mascota tendrá una sola ficha de salud. Todavía falta conectar el formulario y la consulta.
+Se preparó la tabla de salud para guardar alergias, enfermedades, antecedentes y observaciones. Cada mascota tendrá una sola ficha de salud. Desde la ficha de la mascota, **Datos de salud** abre sus alergias, enfermedades, antecedentes y observaciones. Se puede completar o modificar la misma ficha y guardar los cambios. Basta con completar uno de los campos.

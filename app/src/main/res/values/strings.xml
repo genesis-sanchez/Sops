@@ -354,4 +354,15 @@
     <string name="configurar_avisos">Configurar avisos</string>
     <string name="avisos_habilitados">Avisos activados. La hora de entrega puede variar según el celular.</string>
     <string name="avisos_bloqueados">Activa las notificaciones para recibir tus recordatorios.</string>
+    <string name="salud_titulo">Datos de salud</string>
+    <string name="salud_de">Salud de %1$s</string>
+    <string name="salud_alergias">Alergias</string>
+    <string name="salud_enfermedades">Enfermedades</string>
+    <string name="salud_antecedentes">Antecedentes</string>
+    <string name="salud_observaciones">Observaciones</string>
+    <string name="guardar_salud">Guardar datos</string>
+    <string name="salud_guardada">Datos de salud guardados</string>
+    <string name="error_cargar_salud">No se pudieron cargar los datos. Vuelve a abrir esta pantalla.</string>
+    <string name="error_guardar_salud">No se pudo guardar. Intenta de nuevo.</string>
+    <string name="error_salud_vacia">Completa al menos un campo.</string>
 </resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/contenedorPantalla" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <include layout="@layout/barra_superior" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+            <TextView android:id="@+id/tvMascotaSalud" style="@style/Sops.TituloSeccion" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/salud_alergias" android:labelFor="@id/etAlergias" />
+            <EditText android:id="@+id/etAlergias" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textMultiLine|textCapSentences" android:maxLength="400" android:importantForAutofill="no" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/salud_enfermedades" android:labelFor="@id/etEnfermedades" />
+            <EditText android:id="@+id/etEnfermedades" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textMultiLine|textCapSentences" android:maxLength="400" android:importantForAutofill="no" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/salud_antecedentes" android:labelFor="@id/etAntecedentes" />
+            <EditText android:id="@+id/etAntecedentes" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textMultiLine|textCapSentences" android:maxLength="400" android:importantForAutofill="no" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/salud_observaciones" android:labelFor="@id/etObservacionesSalud" />
+            <EditText android:id="@+id/etObservacionesSalud" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textMultiLine|textCapSentences" android:maxLength="400" android:importantForAutofill="no" />
+            <TextView android:id="@+id/tvErrorSalud" style="@style/Sops.Descripcion" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnGuardarSalud" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:minHeight="48dp" android:text="@string/guardar_salud" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

@@ -395,3 +395,12 @@
 **dificultad:** conservar una sola ficha de salud por mascota.
 
 **solucion:** use el id de la mascota y agregue la migracion a la version 9. compila y la estructura coincide con room. faltan las pantallas.
+
+
+## 1 de diciembre de 2026 - ficha de salud
+
+**avance:** agregue la pantalla de datos de salud desde la ficha de la mascota.
+
+**dificultad:** cargar lo guardado y actualizar la misma ficha.
+
+**solucion:** consulte por el id de la mascota y conecte el formulario con room. compila y pasa la revision de android.

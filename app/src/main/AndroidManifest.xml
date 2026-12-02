@@ -18,6 +18,7 @@
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
         </receiver>
+        <activity android:name=".controller.SaludActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".controller.RecordatoriosActivity" android:exported="false" />
         <activity android:name=".controller.RegistroRecordatorioActivity" android:exported="false" android:windowSoftInputMode="adjustResize" />
         <activity android:name=".controller.DetalleMedicamentoActivity" android:exported="false" />
