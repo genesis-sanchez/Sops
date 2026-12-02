@@ -368,3 +368,12 @@
 **dificultad:** elegir una fecha y hora futuras y conservarlas al girar el celular.
 
 **solucion:** use el calendario y el selector de hora. los registros se guardan por mascota y la lista se actualiza al regresar. compila y pasa la revision de android.
+
+
+## 1 de diciembre de 2026 - editar y eliminar recordatorios
+
+**avance:** agregue editar, activar, desactivar y eliminar recordatorios.
+
+**dificultad:** cambiar el mismo registro sin duplicarlo.
+
+**solucion:** use su id para guardar los cambios y pedi confirmacion antes de eliminar. compila y pasa la revision de android.

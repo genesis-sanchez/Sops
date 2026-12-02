@@ -13,6 +13,7 @@ import com.udh.sops.model.Mascota;
 import com.udh.sops.model.SopsDatabase;
 import com.udh.sops.model.Recordatorio;
 import java.util.List;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class RecordatoriosActivity extends BaseActivity {
     private Mascota mascota;
@@ -76,11 +77,46 @@ public class RecordatoriosActivity extends BaseActivity {
         ((TextView) tarjeta.findViewById(R.id.tvNombreRecordatorio)).setText(recordatorio.getTitulo());
         ((TextView) tarjeta.findViewById(R.id.tvResumenRecordatorio)).setText(
                 new java.text.SimpleDateFormat("dd/MM/yyyy HH:mm", java.util.Locale.getDefault())
-                        .format(new java.util.Date(recordatorio.getFechaHora())));
+                        .format(new java.util.Date(recordatorio.getFechaHora())) + " · "
+                        + getString(recordatorio.isActivo() ? R.string.recordatorio_activo : R.string.recordatorio_inactivo));
         TextView descripcion = tarjeta.findViewById(R.id.tvDescripcionRecordatorio);
         descripcion.setText(recordatorio.getDescripcion());
         descripcion.setVisibility(recordatorio.getDescripcion() == null || recordatorio.getDescripcion().isEmpty()
                 ? View.GONE : View.VISIBLE);
+        tarjeta.setOnClickListener(view -> new MaterialAlertDialogBuilder(this)
+                .setTitle(recordatorio.getTitulo())
+                .setItems(new String[]{getString(R.string.editar_recordatorio), getString(R.string.eliminar)},
+                        (dialog, opcion) -> {
+                    if (opcion == 0) {
+                        Intent intent = new Intent(this, RegistroRecordatorioActivity.class);
+                        intent.putExtra(DetalleMascotaActivity.EXTRA_MASCOTA, mascota);
+                        intent.putExtra(RegistroRecordatorioActivity.EXTRA_RECORDATORIO_ID, recordatorio.getId());
+                        startActivity(intent);
+                    } else new MaterialAlertDialogBuilder(this)
+                            .setTitle(R.string.eliminar_recordatorio)
+                            .setMessage(R.string.confirmar_eliminar_recordatorio)
+                            .setNegativeButton(R.string.cancelar, null)
+                            .setPositiveButton(R.string.eliminar, (confirmacion, boton) -> eliminar(recordatorio))
+                            .show();
+                }).show());
         registros.addView(tarjeta);
+    }
+
+    private void eliminar(Recordatorio recordatorio) {
+        new Thread(() -> {
+            try {
+                SopsDatabase.obtenerInstancia(getApplicationContext()).recordatorioDao().eliminar(recordatorio);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    cargarRecordatorios();
+                });
+            } catch (Exception exception) {
+                Log.e("Recordatorios", "No se pudo eliminar el recordatorio", exception);
+                runOnUiThread(() -> {
+                    if (!isFinishing() && !isDestroyed())
+                        Toast.makeText(this, R.string.error_eliminar_recordatorio, Toast.LENGTH_SHORT).show();
+                });
+            }
+        }).start();
     }
 }

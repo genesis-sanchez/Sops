@@ -343,4 +343,11 @@
     <string name="error_guardar_recordatorio">No se pudo guardar. Intenta de nuevo.</string>
     <string name="error_fecha_recordatorio">Elige una fecha y hora futuras.</string>
     <string name="recordatorio_guardado">Recordatorio guardado</string>
+    <string name="editar_recordatorio">Editar recordatorio</string>
+    <string name="eliminar_recordatorio">Eliminar recordatorio</string>
+    <string name="confirmar_eliminar_recordatorio">¿Eliminar este recordatorio?</string>
+    <string name="recordatorio_activo">Activo</string>
+    <string name="recordatorio_inactivo">Inactivo</string>
+    <string name="recordatorio_no_encontrado">El recordatorio ya no está disponible.</string>
+    <string name="error_eliminar_recordatorio">No se pudo eliminar. Intenta de nuevo.</string>
 </resources>
