@@ -449,3 +449,12 @@
 **dificultad:** mantener los textos faciles de leer.
 
 **solucion:** aplique la paleta al tema y revise el contraste. el proyecto compila.
+
+
+## 2 de diciembre de 2026 - icono de sops
+
+**avance:** cambie el icono de android por una huella con los colores de la app.
+
+**dificultad:** adaptarlo a las formas de los iconos del celular.
+
+**solucion:** prepare las versiones normal, redonda y adaptable.
