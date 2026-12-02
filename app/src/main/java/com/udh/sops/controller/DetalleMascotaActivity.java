@@ -8,6 +8,7 @@ import android.util.Log;
 import android.widget.Toast;
 import androidx.core.content.IntentCompat;
 import com.udh.sops.R;
+import com.udh.sops.util.AvisosRecordatorio;
 import com.udh.sops.view.FotoMascota;
 import com.udh.sops.model.Mascota;
 import com.udh.sops.model.SopsDatabase;
@@ -105,7 +106,12 @@ public class DetalleMascotaActivity extends BaseActivity {
         findViewById(R.id.btnEditarMascota).setEnabled(false);
         new Thread(() -> {
             try {
-                SopsDatabase.obtenerInstancia(getApplicationContext()).mascotaDao().eliminar(mascota);
+                SopsDatabase base = SopsDatabase.obtenerInstancia(getApplicationContext());
+                java.util.List<com.udh.sops.model.Recordatorio> recordatorios =
+                        base.recordatorioDao().obtenerPorMascota(mascota.getId());
+                base.mascotaDao().eliminar(mascota);
+                for (com.udh.sops.model.Recordatorio registro : recordatorios)
+                    AvisosRecordatorio.cancelar(getApplicationContext(), registro.getId());
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     Toast.makeText(this, R.string.mascota_eliminada, Toast.LENGTH_SHORT).show();

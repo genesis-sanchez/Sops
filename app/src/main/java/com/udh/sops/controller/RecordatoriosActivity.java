@@ -13,9 +13,18 @@ import com.udh.sops.model.Mascota;
 import com.udh.sops.model.SopsDatabase;
 import com.udh.sops.model.Recordatorio;
 import java.util.List;
+import com.udh.sops.util.AvisosRecordatorio;
+import android.Manifest;
+import android.os.Build;
+import android.content.pm.PackageManager;
+import androidx.core.content.ContextCompat;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 
 public class RecordatoriosActivity extends BaseActivity {
+    private final ActivityResultLauncher<String> permisoAvisos = registerForActivityResult(
+            new ActivityResultContracts.RequestPermission(), concedido -> actualizarPermiso());
     private Mascota mascota;
     private LinearLayout registros;
     private TextView estado;
@@ -30,6 +39,21 @@ public class RecordatoriosActivity extends BaseActivity {
             finish();
             return;
         }
+        findViewById(R.id.btnPermisoAvisos).setOnClickListener(view -> {
+            if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(this,
+                    Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+                    && !getPreferences(MODE_PRIVATE).getBoolean("permisoSolicitado", false)) {
+                getPreferences(MODE_PRIVATE).edit().putBoolean("permisoSolicitado", true).apply();
+                permisoAvisos.launch(Manifest.permission.POST_NOTIFICATIONS);
+            } else {
+                Intent ajustes = Build.VERSION.SDK_INT >= 26
+                        ? new Intent(android.provider.Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+                                .putExtra(android.provider.Settings.EXTRA_APP_PACKAGE, getPackageName())
+                        : new Intent(android.provider.Settings.ACTION_APPLICATION_DETAILS_SETTINGS,
+                                android.net.Uri.parse("package:" + getPackageName()));
+                startActivity(ajustes);
+            }
+        });
         registros = findViewById(R.id.contenedorRecordatorios);
         estado = findViewById(R.id.tvSinRecordatorios);
         findViewById(R.id.btnRegistrarRecordatorio).setOnClickListener(view -> {
@@ -43,7 +67,18 @@ public class RecordatoriosActivity extends BaseActivity {
 
     @Override protected void onResume() {
         super.onResume();
-        if (mascota != null && mascota.getId() > 0) cargarRecordatorios();
+        if (mascota != null && mascota.getId() > 0) {
+            actualizarPermiso();
+            cargarRecordatorios();
+        }
+    }
+
+    private void actualizarPermiso() {
+        boolean permitidos = AvisosRecordatorio.permitidos(this);
+        ((TextView) findViewById(R.id.tvEstadoAvisos)).setText(
+                permitidos ? R.string.avisos_habilitados : R.string.avisos_bloqueados);
+        ((TextView) findViewById(R.id.btnPermisoAvisos)).setText(
+                permitidos ? R.string.configurar_avisos : R.string.activar_avisos);
     }
 
     private void cargarRecordatorios() {
@@ -54,6 +89,9 @@ public class RecordatoriosActivity extends BaseActivity {
             try {
                 List<Recordatorio> recordatorios = SopsDatabase.obtenerInstancia(getApplicationContext())
                         .recordatorioDao().obtenerPorMascota(mascota.getId());
+                for (Recordatorio registro : recordatorios)
+                    if (registro.getFechaHora() > System.currentTimeMillis())
+                        AvisosRecordatorio.programar(getApplicationContext(), registro);
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     registros.removeAllViews();
@@ -106,6 +144,7 @@ public class RecordatoriosActivity extends BaseActivity {
         new Thread(() -> {
             try {
                 SopsDatabase.obtenerInstancia(getApplicationContext()).recordatorioDao().eliminar(recordatorio);
+                AvisosRecordatorio.cancelar(getApplicationContext(), recordatorio.getId());
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     cargarRecordatorios();

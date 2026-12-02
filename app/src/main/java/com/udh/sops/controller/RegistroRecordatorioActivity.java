@@ -11,6 +11,7 @@ import android.widget.Toast;
 import android.widget.CheckBox;
 import androidx.core.content.IntentCompat;
 import com.udh.sops.R;
+import com.udh.sops.util.AvisosRecordatorio;
 import com.udh.sops.model.Mascota;
 import com.udh.sops.model.Recordatorio;
 import com.udh.sops.model.SopsDatabase;
@@ -141,7 +142,8 @@ public class RegistroRecordatorioActivity extends BaseActivity {
                     registro.setId(editarId);
                     if (base.recordatorioDao().actualizar(registro) != 1)
                         throw new IllegalStateException("El recordatorio ya no existe");
-                } else base.recordatorioDao().insertar(registro);
+                } else registro.setId(base.recordatorioDao().insertar(registro));
+                AvisosRecordatorio.programar(getApplicationContext(), registro);
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     Toast.makeText(this, R.string.recordatorio_guardado, Toast.LENGTH_SHORT).show();

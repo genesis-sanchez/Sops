@@ -350,4 +350,8 @@
     <string name="recordatorio_inactivo">Inactivo</string>
     <string name="recordatorio_no_encontrado">El recordatorio ya no está disponible.</string>
     <string name="error_eliminar_recordatorio">No se pudo eliminar. Intenta de nuevo.</string>
+    <string name="activar_avisos">Activar avisos</string>
+    <string name="configurar_avisos">Configurar avisos</string>
+    <string name="avisos_habilitados">Avisos activados. La hora de entrega puede variar según el celular.</string>
+    <string name="avisos_bloqueados">Activa las notificaciones para recibir tus recordatorios.</string>
 </resources>

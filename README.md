@@ -46,7 +46,7 @@ Al tocar una visita del historial se abre su detalle, con el diagnóstico, trata
 
 ## Estado del proyecto
 
-El registro de mascotas ya guarda los datos en el celular y abre su ficha. Mis mascotas muestra los registros guardados y se actualiza al volver a la pantalla. También permite editar y eliminar mascotas. Las vacunas se guardan vinculadas a la mascota seleccionada y aparecen en su lista. Las visitas también se guardan por mascota y se muestran en su historial. La alimentación se guarda por mascota, con el tipo de alimento, cantidad, horarios, veces al día y observaciones. Los recordatorios no envían avisos.
+El registro de mascotas ya guarda los datos en el celular y abre su ficha. Mis mascotas muestra los registros guardados y se actualiza al volver a la pantalla. También permite editar y eliminar mascotas. Las vacunas se guardan vinculadas a la mascota seleccionada y aparecen en su lista. Las visitas también se guardan por mascota y se muestran en su historial. La alimentación se guarda por mascota, con el tipo de alimento, cantidad, horarios, veces al día y observaciones. Los recordatorios activos programan avisos en el celular, si las notificaciones están permitidas.
 
 ## Antes y ahora
 
@@ -166,8 +166,15 @@ El panel de Inicio muestra el total de mascotas, las vacunas programadas y las p
 
 La foto de la mascota es opcional. Se elige con el selector de archivos del celular y se conserva al guardar. Si se quita la foto o el archivo deja de estar disponible, se muestra la huella de Sops.
 
-Desde la ficha de cada mascota se abre Medicamentos. El formulario guarda nombre, dosis, intervalo en horas, fechas de inicio y fin e indicaciones. La lista se actualiza al regresar y muestra solo los medicamentos de esa mascota. Al tocar una tarjeta se abre su detalle con la mascota, dosis, intervalo, fechas, indicaciones y estado. Desde el detalle también se puede editar el mismo registro o eliminarlo con confirmación. Los avisos siguen pendientes.
+Desde la ficha de cada mascota se abre Medicamentos. El formulario guarda nombre, dosis, intervalo en horas, fechas de inicio y fin e indicaciones. La lista se actualiza al regresar y muestra solo los medicamentos de esa mascota. Al tocar una tarjeta se abre su detalle con la mascota, dosis, intervalo, fechas, indicaciones y estado. Desde el detalle también se puede editar el mismo registro o eliminarlo con confirmación. Los avisos se configuran desde Recordatorios.
 
 En **Historial médico**, cada tarjeta abre el detalle de su registro. **Guardar PDF** permite elegir la carpeta y el nombre del archivo; **Compartir PDF** abre las aplicaciones disponibles. El documento contiene los datos de la mascota y su historial, y agrega páginas cuando hace falta.
 
-Se preparó la base de los recordatorios, con título, descripción, fecha y hora para cada mascota. Desde la ficha de cada mascota se puede abrir Recordatorios, agregar un título, una descripción opcional y elegir fecha y hora. Los registros se guardan en el celular y aparecen ordenados por fecha. Al tocar una tarjeta se puede editar el mismo recordatorio o eliminarlo con confirmación. El formulario permite activarlo o desactivarlo; para dejarlo activo, la fecha y hora deben ser futuras. Los avisos siguen pendientes.
+Se preparó la base de los recordatorios, con título, descripción, fecha y hora para cada mascota. Desde la ficha de cada mascota se puede abrir Recordatorios, agregar un título, una descripción opcional y elegir fecha y hora. Los registros se guardan en el celular y aparecen ordenados por fecha. Al tocar una tarjeta se puede editar el mismo recordatorio o eliminarlo con confirmación. El formulario permite activarlo o desactivarlo; para dejarlo activo, la fecha y hora deben ser futuras. Los avisos se configuran desde Recordatorios.
+
+
+### Avisos de recordatorios
+
+En Recordatorios, **Activar avisos** permite habilitar las notificaciones. Al guardar un recordatorio activo se programa su aviso; al editarlo se actualiza y al desactivarlo o eliminarlo se cancela. Tocar una notificación abre los recordatorios de su mascota. También se recuperan los avisos futuros después de reiniciar el celular.
+
+La hora de entrega puede variar por el ahorro de batería del celular. Se comprobó en el emulador la entrega de un aviso, su cancelación y que los registros inactivos o eliminados no generen notificaciones.

@@ -377,3 +377,12 @@
 **dificultad:** cambiar el mismo registro sin duplicarlo.
 
 **solucion:** use su id para guardar los cambios y pedi confirmacion antes de eliminar. compila y pasa la revision de android.
+
+
+## 1 de diciembre de 2026 - avisos de recordatorios
+
+**avance:** conecte los recordatorios con las notificaciones del celular.
+
+**dificultad:** pedir el permiso y cancelar los avisos al cambiar un registro.
+
+**solucion:** agregue una clase para programar los avisos y otra para mostrarlos. comprobe la entrega y cancelacion en el emulador.
