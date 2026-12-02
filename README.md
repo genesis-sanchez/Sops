@@ -181,3 +181,10 @@ La hora de entrega puede variar por el ahorro de batería del celular. Se compro
 
 
 Se preparó la tabla de salud para guardar alergias, enfermedades, antecedentes y observaciones. Cada mascota tendrá una sola ficha de salud. Desde la ficha de la mascota, **Datos de salud** abre sus alergias, enfermedades, antecedentes y observaciones. Se puede completar o modificar la misma ficha y guardar los cambios. Basta con completar uno de los campos.
+
+
+### Datos de salud
+
+Desde la ficha de cada mascota, **Datos de salud** permite consultar, guardar y modificar alergias, enfermedades, antecedentes y observaciones. Cada mascota conserva su propia informacion. El boton **Eliminar datos de salud** pide confirmacion y borra esa informacion, conservando la mascota y sus demas registros.
+
+La ficha de salud tambien aparece al guardar o compartir el historial en PDF. Se comprobo en el emulador el registro, la consulta, la edicion, la validacion del formulario vacio y la eliminacion con sus opciones de cancelar y confirmar.

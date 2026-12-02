@@ -139,7 +139,7 @@ public class HistorialMedicoActivity extends BaseActivity {
                 try (OutputStream salida = compartir ? new FileOutputStream(archivo)
                         : getContentResolver().openOutputStream(destino, "wt")) {
                     if (salida == null) throw new java.io.IOException("No se pudo abrir el archivo");
-                    HistorialPdf.escribir(actual, entradas, salida);
+                    HistorialPdf.escribir(actual, base.saludDao().obtenerPorMascota(actual.getId()), entradas, salida);
                 }
                 File resultado = archivo;
                 runOnUiThread(() -> {

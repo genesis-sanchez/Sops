@@ -7,6 +7,7 @@ import android.graphics.Typeface;
 import android.graphics.pdf.PdfDocument;
 import com.udh.sops.model.EntradaHistorial;
 import com.udh.sops.model.Mascota;
+import com.udh.sops.model.Salud;
 import java.io.IOException;
 import java.io.OutputStream;
 import java.util.List;
@@ -56,6 +57,10 @@ public class HistorialPdf {
     private static String dato(String texto) { return texto == null || texto.trim().isEmpty() ? "sin registrar" : texto; }
 
     public static void escribir(Mascota mascota, List<EntradaHistorial> entradas, OutputStream salida) throws IOException {
+        escribir(mascota, null, entradas, salida);
+    }
+
+    public static void escribir(Mascota mascota, Salud salud, List<EntradaHistorial> entradas, OutputStream salida) throws IOException {
         HistorialPdf pdf = new HistorialPdf();
         try {
             pdf.nuevaPagina();
@@ -63,6 +68,14 @@ public class HistorialPdf {
             pdf.texto("Especie: " + dato(mascota.getTipo()) + " | Raza: " + dato(mascota.getRaza()), false);
             pdf.texto("Nacimiento: " + dato(mascota.getFechaNacimiento()) + " | Peso (kg): " + dato(mascota.getPeso()), false);
             pdf.y += 12;
+            if (salud != null) {
+                pdf.texto("Datos de salud", true);
+                pdf.texto("Alergias: " + dato(salud.getAlergias()), false);
+                pdf.texto("Enfermedades: " + dato(salud.getEnfermedades()), false);
+                pdf.texto("Antecedentes: " + dato(salud.getAntecedentes()), false);
+                pdf.texto("Observaciones: " + dato(salud.getObservaciones()), false);
+                pdf.y += 12;
+            }
             if (entradas.isEmpty()) pdf.texto("No hay registros medicos guardados.", false);
             for (EntradaHistorial entrada : entradas) {
                 if (pdf.y > 720) pdf.nuevaPagina();

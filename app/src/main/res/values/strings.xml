@@ -365,4 +365,8 @@
     <string name="error_cargar_salud">No se pudieron cargar los datos. Vuelve a abrir esta pantalla.</string>
     <string name="error_guardar_salud">No se pudo guardar. Intenta de nuevo.</string>
     <string name="error_salud_vacia">Completa al menos un campo.</string>
+    <string name="eliminar_salud">Eliminar datos de salud</string>
+    <string name="confirmar_eliminar_salud">¿Eliminar los datos de salud de esta mascota?</string>
+    <string name="salud_eliminada">Datos de salud eliminados</string>
+    <string name="error_eliminar_salud">No se pudo eliminar. Intenta de nuevo.</string>
 </resources>

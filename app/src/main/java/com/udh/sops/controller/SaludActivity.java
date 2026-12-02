@@ -7,6 +7,7 @@ import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
 import androidx.core.content.IntentCompat;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.udh.sops.R;
 import com.udh.sops.model.Mascota;
 import com.udh.sops.model.Salud;
@@ -32,6 +33,13 @@ public class SaludActivity extends BaseActivity {
         observaciones = findViewById(R.id.etObservacionesSalud);
         ((TextView) findViewById(R.id.tvMascotaSalud)).setText(getString(R.string.salud_de, mascota.getNombre()));
         findViewById(R.id.btnGuardarSalud).setOnClickListener(view -> guardar());
+        findViewById(R.id.btnEliminarSalud).setOnClickListener(view ->
+                new MaterialAlertDialogBuilder(this)
+                        .setTitle(R.string.eliminar_salud)
+                        .setMessage(R.string.confirmar_eliminar_salud)
+                        .setNegativeButton(R.string.cancelar, null)
+                        .setPositiveButton(R.string.eliminar, (dialog, opcion) -> eliminar())
+                        .show());
         cargar(savedInstanceState == null || !savedInstanceState.getBoolean("datosCargados"));
     }
 
@@ -52,6 +60,7 @@ public class SaludActivity extends BaseActivity {
                         observaciones.setText(salud.getObservaciones());
                     }
                     datosCargados = true;
+                    findViewById(R.id.btnEliminarSalud).setVisibility(salud == null ? View.GONE : View.VISIBLE);
                     habilitar(true);
                 });
             } catch (Exception exception) {
@@ -91,6 +100,29 @@ public class SaludActivity extends BaseActivity {
         }).start();
     }
 
+    private void eliminar() {
+        if (!datosCargados || !findViewById(R.id.btnEliminarSalud).isEnabled()) return;
+        habilitar(false);
+        findViewById(R.id.tvErrorSalud).setVisibility(View.GONE);
+        new Thread(() -> {
+            try {
+                SopsDatabase.obtenerInstancia(getApplicationContext()).saludDao().eliminarPorMascota(mascota.getId());
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    Toast.makeText(this, R.string.salud_eliminada, Toast.LENGTH_SHORT).show();
+                    finish();
+                });
+            } catch (Exception exception) {
+                Log.e("Salud", "No se pudieron eliminar los datos", exception);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    habilitar(true);
+                    mostrarError(R.string.error_eliminar_salud);
+                });
+            }
+        }).start();
+    }
+
     private String texto(EditText campo) { return campo.getText().toString().trim(); }
 
     private void habilitar(boolean habilitado) {
@@ -99,6 +131,7 @@ public class SaludActivity extends BaseActivity {
         antecedentes.setEnabled(habilitado);
         observaciones.setEnabled(habilitado);
         findViewById(R.id.btnGuardarSalud).setEnabled(habilitado);
+        findViewById(R.id.btnEliminarSalud).setEnabled(habilitado);
     }
 
     private void mostrarError(int mensaje) {

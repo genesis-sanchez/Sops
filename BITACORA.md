@@ -404,3 +404,12 @@
 **dificultad:** cargar lo guardado y actualizar la misma ficha.
 
 **solucion:** consulte por el id de la mascota y conecte el formulario con room. compila y pasa la revision de android.
+
+
+## 2 de diciembre de 2026 - datos de salud completos
+
+**avance:** complete la eliminacion de salud con confirmacion y agregue sus datos al PDF del historial.
+
+**dificultad:** borrar solo la ficha de salud de la mascota elegida.
+
+**solucion:** use su id y probe guardar, consultar, editar, cancelar y eliminar en el emulador. la mascota se conserva.
