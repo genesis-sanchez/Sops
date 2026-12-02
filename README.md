@@ -170,4 +170,4 @@ Desde la ficha de cada mascota se abre Medicamentos. El formulario guarda nombre
 
 En **Historial médico**, cada tarjeta abre el detalle de su registro. **Guardar PDF** permite elegir la carpeta y el nombre del archivo; **Compartir PDF** abre las aplicaciones disponibles. El documento contiene los datos de la mascota y su historial, y agrega páginas cuando hace falta.
 
-Se preparó la base de los recordatorios, con título, descripción, fecha y hora para cada mascota. Todavía falta agregar sus pantallas y activar los avisos.
+Se preparó la base de los recordatorios, con título, descripción, fecha y hora para cada mascota. Desde la ficha de cada mascota se puede abrir Recordatorios, agregar un título, una descripción opcional y elegir fecha y hora. Los registros se guardan en el celular y aparecen ordenados por fecha. Todavía faltan la edición, eliminación y los avisos.

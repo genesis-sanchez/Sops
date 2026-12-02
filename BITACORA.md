@@ -359,3 +359,12 @@
 **dificultad:** relacionar cada recordatorio con su mascota.
 
 **solucion:** agregue la relacion y la migracion a la version 8. compila y la estructura coincide con room. falta conectar las pantallas y los avisos.
+
+
+## 1 de diciembre de 2026 - guardar y consultar recordatorios
+
+**avance:** agregue el formulario y la lista de recordatorios desde la ficha de la mascota.
+
+**dificultad:** elegir una fecha y hora futuras y conservarlas al girar el celular.
+
+**solucion:** use el calendario y el selector de hora. los registros se guardan por mascota y la lista se actualiza al regresar. compila y pasa la revision de android.

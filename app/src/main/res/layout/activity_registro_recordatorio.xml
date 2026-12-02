@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/contenedorPantalla"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <include layout="@layout/barra_superior" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+            <TextView android:id="@+id/tvMascotaRegistroRecordatorio" style="@style/Sops.TituloSeccion" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/titulo_recordatorio" android:labelFor="@id/etTituloRecordatorio" />
+            <EditText android:id="@+id/etTituloRecordatorio" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="text" android:maxLength="100" android:importantForAutofill="no" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/descripcion_recordatorio" android:labelFor="@id/etDescripcionRecordatorio" />
+            <EditText android:id="@+id/etDescripcionRecordatorio" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textMultiLine" android:maxLength="400" android:importantForAutofill="no" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnFechaRecordatorio" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="16dp" android:text="@string/elegir_fecha_recordatorio" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnHoraRecordatorio" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/elegir_hora_recordatorio" />
+            <TextView android:id="@+id/tvErrorRecordatorio" style="@style/Sops.Descripcion" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnGuardarRecordatorio" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:layout_marginTop="20dp" android:text="@string/guardar_recordatorio" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

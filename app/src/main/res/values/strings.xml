@@ -329,4 +329,18 @@
     <string name="compartir_historial">compartir PDF</string>
     <string name="historial_exportado">historial guardado</string>
     <string name="error_exportar_historial">no se pudo generar el PDF. intenta otra vez.</string>
+    <string name="recordatorios_titulo">Recordatorios</string>
+    <string name="recordatorios_de">Recordatorios de %1$s</string>
+    <string name="registrar_recordatorio">Agregar recordatorio</string>
+    <string name="guardar_recordatorio">Guardar recordatorio</string>
+    <string name="titulo_recordatorio">Título</string>
+    <string name="descripcion_recordatorio">Descripción (opcional)</string>
+    <string name="elegir_fecha_recordatorio">Elegir fecha</string>
+    <string name="elegir_hora_recordatorio">Elegir hora</string>
+    <string name="sin_recordatorios">Aún no hay recordatorios.</string>
+    <string name="cargando_recordatorios">Cargando recordatorios…</string>
+    <string name="error_cargar_recordatorios">No se pudieron cargar los recordatorios.</string>
+    <string name="error_guardar_recordatorio">No se pudo guardar. Intenta de nuevo.</string>
+    <string name="error_fecha_recordatorio">Elige una fecha y hora futuras.</string>
+    <string name="recordatorio_guardado">Recordatorio guardado</string>
 </resources>

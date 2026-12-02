@@ -65,6 +65,11 @@ public class DetalleMascotaActivity extends BaseActivity {
             intent.putExtra(EXTRA_MASCOTA, mascota);
             startActivity(intent);
         });
+        findViewById(R.id.btnRecordatoriosMascota).setOnClickListener(view -> {
+            Intent intent = new Intent(this, RecordatoriosActivity.class);
+            intent.putExtra(EXTRA_MASCOTA, mascota);
+            startActivity(intent);
+        });
         mostrarFicha();
     }
 
