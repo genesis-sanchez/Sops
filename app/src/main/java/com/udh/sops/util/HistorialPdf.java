@@ -24,12 +24,12 @@ public class HistorialPdf {
         pagina = documento.startPage(new PdfDocument.PageInfo.Builder(595, 842, ++numero).create());
         lienzo = pagina.getCanvas();
         tinta.setColor(Color.rgb(37, 109, 93)); tinta.setTextSize(16); tinta.setTypeface(Typeface.DEFAULT_BOLD);
-        lienzo.drawText("Sops | Historial medico", 40, 42, tinta);
+        lienzo.drawText("Sops | Historial médico", 40, 42, tinta);
         y = 72;
     }
     private void cerrarPagina() {
         tinta.setColor(Color.DKGRAY); tinta.setTextSize(9); tinta.setTypeface(Typeface.DEFAULT);
-        lienzo.drawText("Pagina " + numero, 40, 818, tinta);
+        lienzo.drawText("Página " + numero, 40, 818, tinta);
         documento.finishPage(pagina);
         pagina = null;
     }
@@ -54,7 +54,7 @@ public class HistorialPdf {
             } while (!resto.isEmpty());
         }
     }
-    private static String dato(String texto) { return texto == null || texto.trim().isEmpty() ? "sin registrar" : texto; }
+    private static String dato(String texto) { return texto == null || texto.trim().isEmpty() ? "Sin registrar" : texto; }
 
     public static void escribir(Mascota mascota, List<EntradaHistorial> entradas, OutputStream salida) throws IOException {
         escribir(mascota, null, entradas, salida);
@@ -76,11 +76,11 @@ public class HistorialPdf {
                 pdf.texto("Observaciones: " + dato(salud.getObservaciones()), false);
                 pdf.y += 12;
             }
-            if (entradas.isEmpty()) pdf.texto("No hay registros medicos guardados.", false);
+            if (entradas.isEmpty()) pdf.texto("No hay registros médicos guardados.", false);
             for (EntradaHistorial entrada : entradas) {
                 if (pdf.y > 720) pdf.nuevaPagina();
-                pdf.texto(entrada.tipo + " | " + entrada.titulo, true);
-                pdf.texto("Fecha: " + (entrada.fecha == null ? "sin registrar" : entrada.fecha), false);
+                pdf.texto(Character.toUpperCase(entrada.tipo.charAt(0)) + entrada.tipo.substring(1) + " | " + entrada.titulo, true);
+                pdf.texto("Fecha: " + (entrada.fecha == null ? "Sin registrar" : entrada.fecha), false);
                 pdf.texto(entrada.detalle, false);
                 pdf.y += 14;
             }

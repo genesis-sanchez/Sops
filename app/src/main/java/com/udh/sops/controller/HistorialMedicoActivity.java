@@ -95,7 +95,7 @@ public class HistorialMedicoActivity extends BaseActivity {
 
     private void mostrarEntrada(EntradaHistorial entrada) {
         View tarjeta = getLayoutInflater().inflate(R.layout.item_entrada_historial, registros, false);
-        ((TextView) tarjeta.findViewById(R.id.tvTipoEntrada)).setText(entrada.tipo);
+        ((TextView) tarjeta.findViewById(R.id.tvTipoEntrada)).setText(Character.toUpperCase(entrada.tipo.charAt(0)) + entrada.tipo.substring(1));
         ((TextView) tarjeta.findViewById(R.id.tvTituloEntrada)).setText(entrada.titulo);
         ((TextView) tarjeta.findViewById(R.id.tvFechaEntrada)).setText(entrada.fecha == null
                 || entrada.fecha.trim().isEmpty() ? getString(R.string.dato_sin_registrar) : entrada.fecha);

@@ -431,3 +431,12 @@
 **dificultad:** conservar las mascotas anteriores y separar la informacion de cada usuario.
 
 **solucion:** agregue la relacion en room y una opcion para vincular los registros anteriores. probe el acceso, los errores, el cierre de sesion y dos cuentas en el emulador.
+
+
+## 2 de diciembre de 2026 - textos de la app
+
+**avance:** corregi tildes, ortografia y mayusculas en las pantallas y el PDF.
+
+**dificultad:** conservar los valores elegidos en registros anteriores.
+
+**solucion:** ajuste los textos y la carga del tipo de alimento. compila y pasa la revision de android.

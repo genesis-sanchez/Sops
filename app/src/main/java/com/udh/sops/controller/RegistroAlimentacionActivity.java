@@ -86,7 +86,10 @@ public class RegistroAlimentacionActivity extends BaseActivity {
                         int veces = guardado.getVecesAlDia();
                         frecuencia.setSelection(veces > 0 && veces < frecuencia.getCount() ? veces : 0);
                         for (int i = 0; i < tipo.getCount(); i++) {
-                            if (tipo.getItemAtPosition(i).equals(guardado.getTipoAlimento())) tipo.setSelection(i);
+                            String opcion = tipo.getItemAtPosition(i).toString().replace('ú', 'u');
+                            String anterior = guardado.getTipoAlimento();
+                            if (anterior != null && opcion.equalsIgnoreCase(anterior.replace('ú', 'u')))
+                                tipo.setSelection(i);
                         }
                     }
                     findViewById(R.id.btnEnviarAlimentacion).setEnabled(true);
