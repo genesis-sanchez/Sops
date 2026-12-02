@@ -413,3 +413,12 @@
 **dificultad:** borrar solo la ficha de salud de la mascota elegida.
 
 **solucion:** use su id y probe guardar, consultar, editar, cancelar y eliminar en el emulador. la mascota se conserva.
+
+
+## 2 de diciembre de 2026 - registro de usuarios
+
+**avance:** agregue el registro de cuentas con nombre, correo y contrasena usando room.
+
+**dificultad:** evitar correos repetidos y guardar la contrasena protegida.
+
+**solucion:** revise los campos y prepare una clase para transformar la contrasena. probe el registro y los errores en el emulador.

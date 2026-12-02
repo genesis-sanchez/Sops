@@ -33,6 +33,7 @@ public abstract class BaseActivity extends AppCompatActivity {
             else if (item.getItemId() == R.id.menuAcerca) destino = AcercaActivity.class;
             else if (item.getItemId() == R.id.menuMascotas) destino = ListaMascotasActivity.class;
             else if (item.getItemId() == R.id.menuRegistro) destino = RegistroMascotaActivity.class;
+            else if (item.getItemId() == R.id.menuCrearCuenta) destino = RegistroUsuarioActivity.class;
             else return false;
 
             if (getClass() != destino) {

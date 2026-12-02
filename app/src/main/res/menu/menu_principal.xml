@@ -8,4 +8,5 @@
         android:icon="@drawable/ic_agregar" app:iconTint="@color/white" app:showAsAction="always" />
     <item android:id="@+id/menuMascotas" android:title="@string/menu_mascotas"
         android:icon="@drawable/ic_menu_mascotas" app:iconTint="@color/white" app:showAsAction="always" />
+    <item android:id="@+id/menuCrearCuenta" android:title="@string/crear_cuenta" app:showAsAction="never" />
 </menu>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/contenedorPantalla" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <include layout="@layout/barra_superior" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+            <TextView style="@style/Sops.Descripcion" android:text="@string/cuenta_local" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/nombre_usuario" android:labelFor="@id/etNombreUsuario" />
+            <EditText android:id="@+id/etNombreUsuario" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textPersonName" android:maxLength="100" android:autofillHints="name" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/correo_usuario" android:labelFor="@id/etCorreoUsuario" />
+            <EditText android:id="@+id/etCorreoUsuario" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textEmailAddress" android:maxLength="254" android:autofillHints="emailAddress" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/contrasena_usuario" android:labelFor="@id/etContrasenaUsuario" />
+            <EditText android:id="@+id/etContrasenaUsuario" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textPassword" android:maxLength="128" android:autofillHints="newPassword" android:saveEnabled="false" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/confirmar_usuario" android:labelFor="@id/etConfirmarUsuario" />
+            <EditText android:id="@+id/etConfirmarUsuario" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textPassword" android:maxLength="128" android:autofillHints="newPassword" android:saveEnabled="false" />
+            <TextView android:id="@+id/tvErrorUsuario" style="@style/Sops.Descripcion" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnCrearCuenta" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:minHeight="48dp" android:text="@string/crear_cuenta" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

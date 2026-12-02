@@ -369,4 +369,16 @@
     <string name="confirmar_eliminar_salud">¿Eliminar los datos de salud de esta mascota?</string>
     <string name="salud_eliminada">Datos de salud eliminados</string>
     <string name="error_eliminar_salud">No se pudo eliminar. Intenta de nuevo.</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="nombre_usuario">Nombre</string>
+    <string name="correo_usuario">Correo</string>
+    <string name="contrasena_usuario">Contraseña</string>
+    <string name="confirmar_usuario">Confirmar contraseña</string>
+    <string name="cuenta_local">Tu cuenta se guarda en este celular.</string>
+    <string name="cuenta_creada">Cuenta creada</string>
+    <string name="error_correo_usuario">Escribe un correo válido.</string>
+    <string name="error_clave_usuario">Usa al menos 8 caracteres.</string>
+    <string name="error_confirmar_usuario">Las contraseñas no coinciden.</string>
+    <string name="error_correo_repetido">Ya hay una cuenta con este correo.</string>
+    <string name="error_guardar_usuario">No se pudo crear la cuenta. Intenta de nuevo.</string>
 </resources>

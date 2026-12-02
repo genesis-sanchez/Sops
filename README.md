@@ -188,3 +188,10 @@ Se preparó la tabla de salud para guardar alergias, enfermedades, antecedentes 
 Desde la ficha de cada mascota, **Datos de salud** permite consultar, guardar y modificar alergias, enfermedades, antecedentes y observaciones. Cada mascota conserva su propia informacion. El boton **Eliminar datos de salud** pide confirmacion y borra esa informacion, conservando la mascota y sus demas registros.
 
 La ficha de salud tambien aparece al guardar o compartir el historial en PDF. Se comprobo en el emulador el registro, la consulta, la edicion, la validacion del formulario vacio y la eliminacion con sus opciones de cancelar y confirmar.
+
+
+### Registro de usuarios
+
+En los tres puntos de la barra, **Crear cuenta** abre el registro de nombre, correo y contrasena. Las cuentas se guardan en el celular con Room. El formulario revisa el correo, pide una contrasena de al menos 8 caracteres y comprueba su confirmacion. No permite repetir un correo aunque se escriba con mayusculas. La contrasena se guarda transformada, no como fue escrita.
+
+Se comprobo el registro y las validaciones en el emulador. El inicio de sesion y la relacion entre cuentas y mascotas se agregaran en el siguiente avance.
