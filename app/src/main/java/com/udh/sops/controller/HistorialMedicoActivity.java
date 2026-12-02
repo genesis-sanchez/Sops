@@ -35,6 +35,7 @@ public class HistorialMedicoActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         prepararPantalla(R.layout.activity_historial_medico, R.string.historial_titulo);
         mascota = IntentCompat.getSerializableExtra(getIntent(),
                 DetalleMascotaActivity.EXTRA_MASCOTA, Mascota.class);
@@ -58,6 +59,7 @@ public class HistorialMedicoActivity extends BaseActivity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (isFinishing()) return;
         if (mascota != null && mascota.getId() > 0) cargarHistorial();
     }
 
@@ -127,7 +129,7 @@ public class HistorialMedicoActivity extends BaseActivity {
         new Thread(() -> {
             try {
                 SopsDatabase base = SopsDatabase.obtenerInstancia(getApplicationContext());
-                Mascota actual = base.mascotaDao().obtenerPorId(mascota.getId());
+                Mascota actual = base.mascotaDao().obtenerDeUsuario(mascota.getId(), com.udh.sops.util.Sesion.usuarioId(getApplicationContext()));
                 if (actual == null) throw new IllegalStateException("La mascota ya no existe");
                 List<EntradaHistorial> entradas = HistorialMedico.cargar(base, actual.getId());
                 File archivo = null;

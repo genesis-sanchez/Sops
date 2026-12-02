@@ -31,6 +31,7 @@ public class RecordatoriosActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         prepararPantalla(R.layout.activity_recordatorios, R.string.recordatorios_titulo);
         mascota = IntentCompat.getSerializableExtra(getIntent(),
                 DetalleMascotaActivity.EXTRA_MASCOTA, Mascota.class);
@@ -67,6 +68,7 @@ public class RecordatoriosActivity extends BaseActivity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (isFinishing()) return;
         if (mascota != null && mascota.getId() > 0) {
             actualizarPermiso();
             cargarRecordatorios();

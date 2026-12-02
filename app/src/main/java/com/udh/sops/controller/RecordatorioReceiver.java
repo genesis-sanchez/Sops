@@ -25,7 +25,7 @@ public class RecordatorioReceiver extends BroadcastReceiver {
                 SopsDatabase base = SopsDatabase.obtenerInstancia(contexto);
                 String accion = intent.getAction();
                 if (Intent.ACTION_BOOT_COMPLETED.equals(accion) || Intent.ACTION_MY_PACKAGE_REPLACED.equals(accion)) {
-                    for (Recordatorio registro : base.recordatorioDao().obtenerActivos())
+                    for (Recordatorio registro : base.recordatorioDao().obtenerActivosPorUsuario(com.udh.sops.util.Sesion.usuarioId(contexto)))
                         AvisosRecordatorio.programar(contexto, registro);
                     return;
                 }
@@ -33,7 +33,7 @@ public class RecordatorioReceiver extends BroadcastReceiver {
                 if (registro == null || !registro.isActivo()
                         || registro.getFechaHora() != intent.getLongExtra("fecha", -1)
                         || registro.getFechaHora() > System.currentTimeMillis()) return;
-                Mascota mascota = base.mascotaDao().obtenerPorId(registro.getMascotaId());
+                Mascota mascota = base.mascotaDao().obtenerDeUsuario(registro.getMascotaId(), com.udh.sops.util.Sesion.usuarioId(contexto));
                 if (mascota == null || !AvisosRecordatorio.permitidos(contexto)) return;
                 if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(contexto,
                         Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return;

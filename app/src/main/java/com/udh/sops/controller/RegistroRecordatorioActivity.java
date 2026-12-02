@@ -30,6 +30,7 @@ public class RegistroRecordatorioActivity extends BaseActivity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         editarId = getIntent().getLongExtra(EXTRA_RECORDATORIO_ID, 0);
         prepararPantalla(R.layout.activity_registro_recordatorio,
                 editarId > 0 ? R.string.editar_recordatorio : R.string.registrar_recordatorio);

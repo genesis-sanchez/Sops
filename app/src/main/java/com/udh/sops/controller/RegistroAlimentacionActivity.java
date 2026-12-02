@@ -30,6 +30,7 @@ public class RegistroAlimentacionActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         registroEditarId = getIntent().getLongExtra(EXTRA_EDITAR_ALIMENTACION_ID, 0);
         prepararPantalla(R.layout.activity_registro_alimentacion, registroEditarId > 0
                 ? R.string.editar_alimentacion : R.string.registrar_alimentacion);

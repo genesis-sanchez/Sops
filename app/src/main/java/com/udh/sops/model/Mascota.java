@@ -4,11 +4,19 @@ import java.io.Serializable;
 import androidx.room.Entity;
 import androidx.room.Ignore;
 import androidx.room.PrimaryKey;
+import androidx.room.ForeignKey;
+import androidx.room.Index;
 
-@Entity(tableName = "mascotas")
+@Entity(tableName = "mascotas", foreignKeys = @ForeignKey(entity = Usuario.class,
+        parentColumns = "id", childColumns = "usuarioId", onDelete = ForeignKey.CASCADE),
+        indices = @Index("usuarioId"))
 public class Mascota implements Serializable {
     @PrimaryKey(autoGenerate = true)
     private long id;
+    private Long usuarioId;
+
+    public Long getUsuarioId() { return usuarioId; }
+    public void setUsuarioId(Long usuarioId) { this.usuarioId = usuarioId; }
     private String nombre;
     private String tipo;
     private String raza;

@@ -26,4 +26,16 @@ public interface MascotaDao {
 
     @Delete
     int eliminar(Mascota mascota);
+
+    @Query("SELECT * FROM mascotas WHERE usuarioId = :usuarioId ORDER BY id DESC")
+    List<Mascota> obtenerPorUsuario(long usuarioId);
+
+    @Query("SELECT * FROM mascotas WHERE id = :id AND usuarioId = :usuarioId")
+    Mascota obtenerDeUsuario(long id, long usuarioId);
+
+    @Query("SELECT COUNT(*) FROM mascotas WHERE usuarioId IS NULL")
+    int contarSinCuenta();
+
+    @Query("UPDATE mascotas SET usuarioId = :usuarioId WHERE usuarioId IS NULL")
+    int vincularSinCuenta(long usuarioId);
 }

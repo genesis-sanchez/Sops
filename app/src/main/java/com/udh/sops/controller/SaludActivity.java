@@ -20,6 +20,7 @@ public class SaludActivity extends BaseActivity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         prepararPantalla(R.layout.activity_salud, R.string.salud_titulo);
         mascota = IntentCompat.getSerializableExtra(getIntent(), DetalleMascotaActivity.EXTRA_MASCOTA, Mascota.class);
         if (mascota == null || mascota.getId() <= 0) {
@@ -48,7 +49,7 @@ public class SaludActivity extends BaseActivity {
         new Thread(() -> {
             try {
                 SopsDatabase base = SopsDatabase.obtenerInstancia(getApplicationContext());
-                Mascota guardada = base.mascotaDao().obtenerPorId(mascota.getId());
+                Mascota guardada = base.mascotaDao().obtenerDeUsuario(mascota.getId(), com.udh.sops.util.Sesion.usuarioId(getApplicationContext()));
                 Salud salud = base.saludDao().obtenerPorMascota(mascota.getId());
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;

@@ -29,6 +29,7 @@ public class MainActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         setContentView(R.layout.activity_main);
         prepararMenu(findViewById(R.id.toolbarInicio));
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.contenedorInicio), (view, insets) -> {
@@ -40,6 +41,7 @@ public class MainActivity extends BaseActivity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (isFinishing()) return;
         cargarResumen();
     }
 
@@ -60,7 +62,7 @@ public class MainActivity extends BaseActivity {
             try {
                 SopsDatabase base = SopsDatabase.obtenerInstancia(getApplicationContext());
                 Map<Long, Mascota> mascotas = new HashMap<>();
-                for (Mascota mascota : base.mascotaDao().obtenerTodas()) mascotas.put(mascota.getId(), mascota);
+                for (Mascota mascota : base.mascotaDao().obtenerPorUsuario(com.udh.sops.util.Sesion.usuarioId(getApplicationContext()))) mascotas.put(mascota.getId(), mascota);
                 List<CuidadoPendiente> pendientesVacunas = new ArrayList<>();
                 List<CuidadoPendiente> pendientesRevisiones = new ArrayList<>();
                 for (Vacuna vacuna : base.vacunaDao().obtenerTodas()) {

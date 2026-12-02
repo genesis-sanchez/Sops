@@ -20,6 +20,7 @@ public class ListaMascotasActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         prepararPantalla(R.layout.activity_lista_mascotas, R.string.title_lista_mascotas);
         lista = findViewById(R.id.rvMascotas);
         estado = findViewById(R.id.tvEstadoLista);
@@ -29,6 +30,7 @@ public class ListaMascotasActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (isFinishing()) return;
         cargarMascotas();
     }
 
@@ -39,7 +41,7 @@ public class ListaMascotasActivity extends BaseActivity {
         new Thread(() -> {
             try {
                 List<Mascota> mascotas = SopsDatabase.obtenerInstancia(getApplicationContext())
-                        .mascotaDao().obtenerTodas();
+                        .mascotaDao().obtenerPorUsuario(com.udh.sops.util.Sesion.usuarioId(getApplicationContext()));
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed()) return;
                     lista.setAdapter(new MascotaAdapter(mascotas, mascota -> {

@@ -18,6 +18,7 @@ public class DetalleMedicamentoActivity extends BaseActivity {
     private boolean eliminando;
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         prepararPantalla(R.layout.activity_detalle_medicamento, R.string.detalle_medicamento_titulo);
         medicamentoId = getIntent().getLongExtra(EXTRA_MEDICAMENTO_ID, 0);
         if (medicamentoId <= 0) {
@@ -27,12 +28,13 @@ public class DetalleMedicamentoActivity extends BaseActivity {
     }
     @Override protected void onResume() {
         super.onResume();
+        if (isFinishing()) return;
         if (medicamentoId <= 0 || eliminando) return;
         new Thread(() -> {
             try {
                 SopsDatabase base = SopsDatabase.obtenerInstancia(getApplicationContext());
                 Medicamento registro = base.medicamentoDao().obtenerPorId(medicamentoId);
-                Mascota mascota = registro == null ? null : base.mascotaDao().obtenerPorId(registro.getMascotaId());
+                Mascota mascota = registro == null ? null : base.mascotaDao().obtenerDeUsuario(registro.getMascotaId(), com.udh.sops.util.Sesion.usuarioId(getApplicationContext()));
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed() || eliminando) return;
                     if (registro == null || mascota == null) {

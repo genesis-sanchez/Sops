@@ -422,3 +422,12 @@
 **dificultad:** evitar correos repetidos y guardar la contrasena protegida.
 
 **solucion:** revise los campos y prepare una clase para transformar la contrasena. probe el registro y los errores en el emulador.
+
+
+## 2 de diciembre de 2026 - inicio y cierre de sesion
+
+**avance:** complete el acceso con correo y contrasena, la sesion guardada y las mascotas por cuenta.
+
+**dificultad:** conservar las mascotas anteriores y separar la informacion de cada usuario.
+
+**solucion:** agregue la relacion en room y una opcion para vincular los registros anteriores. probe el acceso, los errores, el cierre de sesion y dos cuentas en el emulador.

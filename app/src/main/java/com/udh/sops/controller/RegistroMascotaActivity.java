@@ -55,6 +55,7 @@ public class RegistroMascotaActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         mascotaEditar = IntentCompat.getSerializableExtra(getIntent(), EXTRA_EDITAR_MASCOTA, Mascota.class);
         if (mascotaEditar != null && mascotaEditar.getId() <= 0) { finish(); return; }
         prepararPantalla(R.layout.activity_registro_mascota, mascotaEditar == null
@@ -172,6 +173,7 @@ public class RegistroMascotaActivity extends BaseActivity {
                 sexoElegido, ((CheckBox) findViewById(R.id.cbEsterilizado)).isChecked(),
                 fecha.getText().toString(), peso.getText().toString().trim());
         mascota.setFotoUri(fotoUri);
+        mascota.setUsuarioId(com.udh.sops.util.Sesion.usuarioId(this));
         guardarMascota(mascota);
     }
 

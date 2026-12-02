@@ -23,6 +23,7 @@ public class DetalleMascotaActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         prepararPantalla(R.layout.activity_detalle_mascota, R.string.detalle_titulo);
         mascota = IntentCompat.getSerializableExtra(getIntent(), EXTRA_MASCOTA, Mascota.class);
         if (mascota == null) {
@@ -82,11 +83,12 @@ public class DetalleMascotaActivity extends BaseActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        if (isFinishing()) return;
         if (mascota == null || mascota.getId() <= 0 || eliminando) return;
         new Thread(() -> {
             try {
                 Mascota actualizada = SopsDatabase.obtenerInstancia(getApplicationContext())
-                        .mascotaDao().obtenerPorId(mascota.getId());
+                        .mascotaDao().obtenerDeUsuario(mascota.getId(), com.udh.sops.util.Sesion.usuarioId(getApplicationContext()));
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed() || eliminando) return;
                     if (actualizada == null) { finish(); return; }

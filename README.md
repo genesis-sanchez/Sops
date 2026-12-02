@@ -192,6 +192,15 @@ La ficha de salud tambien aparece al guardar o compartir el historial en PDF. Se
 
 ### Registro de usuarios
 
-En los tres puntos de la barra, **Crear cuenta** abre el registro de nombre, correo y contrasena. Las cuentas se guardan en el celular con Room. El formulario revisa el correo, pide una contrasena de al menos 8 caracteres y comprueba su confirmacion. No permite repetir un correo aunque se escriba con mayusculas. La contrasena se guarda transformada, no como fue escrita.
+Desde **Iniciar sesion**, **Crear cuenta** abre el registro de nombre, correo y contrasena. Las cuentas se guardan en el celular con Room. El formulario revisa el correo, pide una contrasena de al menos 8 caracteres y comprueba su confirmacion. No permite repetir un correo aunque se escriba con mayusculas. La contrasena se guarda transformada, no como fue escrita.
 
-Se comprobo el registro y las validaciones en el emulador. El inicio de sesion y la relacion entre cuentas y mascotas se agregaran en el siguiente avance.
+Se comprobo el registro y las validaciones en el emulador. El inicio de sesion permite acceder a las mascotas de cada cuenta.
+
+
+### Inicio y cierre de sesion
+
+Para ingresar se usa el correo y la contrasena de una cuenta registrada en el mismo celular. La sesion se conserva al cerrar y volver a abrir la app. Cada cuenta tiene su propia lista de mascotas, resumen de inicio y registros de cuidado. Las mascotas nuevas quedan vinculadas a la cuenta que las registra.
+
+Si hay mascotas guardadas antes de crear las cuentas, la app pregunta si se desean vincular a la cuenta que ingresa. Al hacerlo se conservan sus vacunas, visitas, medicamentos, alimentacion y datos de salud. Si se elige **Ahora no**, se mantienen guardadas para vincularlas en otro ingreso.
+
+En los tres puntos, **Cerrar sesion** pide confirmacion y regresa al acceso. Para cambiar de cuenta, se cierra la sesion y se ingresa con el otro correo. Los avisos muestran solo recordatorios de la cuenta abierta.

@@ -30,6 +30,7 @@ public class RegistroVisitaActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         visitaEditarId = getIntent().getLongExtra(EXTRA_EDITAR_VISITA_ID, 0);
         prepararPantalla(R.layout.activity_registro_visita,
                 visitaEditarId > 0 ? R.string.editar_visita : R.string.registrar_visita);

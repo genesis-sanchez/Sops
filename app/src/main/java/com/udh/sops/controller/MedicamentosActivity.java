@@ -21,6 +21,7 @@ public class MedicamentosActivity extends BaseActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         prepararPantalla(R.layout.activity_medicamentos, R.string.medicamentos_titulo);
         mascota = IntentCompat.getSerializableExtra(getIntent(),
                 DetalleMascotaActivity.EXTRA_MASCOTA, Mascota.class);
@@ -42,6 +43,7 @@ public class MedicamentosActivity extends BaseActivity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (isFinishing()) return;
         if (mascota != null && mascota.getId() > 0) cargarMedicamentos();
     }
 

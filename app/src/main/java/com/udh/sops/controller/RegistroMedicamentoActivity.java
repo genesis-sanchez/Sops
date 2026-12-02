@@ -22,6 +22,7 @@ public class RegistroMedicamentoActivity extends BaseActivity {
     private EditText nombre, dosis, intervalo, inicio, fin, indicaciones;
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         editarId = getIntent().getLongExtra(EXTRA_EDITAR_MEDICAMENTO_ID, 0);
         prepararPantalla(R.layout.activity_registro_medicamento,
                 editarId > 0 ? R.string.editar_medicamento : R.string.registrar_medicamento);

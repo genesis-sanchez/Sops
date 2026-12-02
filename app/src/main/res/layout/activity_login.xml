@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/contenedorPantalla" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical">
+    <include layout="@layout/barra_superior" />
+    <ScrollView android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="24dp">
+            <TextView style="@style/Sops.TituloSeccion" android:text="@string/app_name" />
+            <TextView style="@style/Sops.Descripcion" android:text="@string/cuenta_local" android:layout_marginTop="8dp" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/correo_usuario" android:labelFor="@id/etCorreoLogin" />
+            <EditText android:id="@+id/etCorreoLogin" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textEmailAddress" android:maxLength="254" android:autofillHints="username" />
+            <TextView style="@style/Sops.EtiquetaDato" android:text="@string/contrasena_usuario" android:labelFor="@id/etContrasenaLogin" />
+            <EditText android:id="@+id/etContrasenaLogin" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:inputType="textPassword" android:maxLength="128" android:saveEnabled="false" android:autofillHints="password" />
+            <TextView android:id="@+id/tvErrorLogin" style="@style/Sops.Descripcion" android:visibility="gone" android:accessibilityLiveRegion="polite" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnIngresar" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:minHeight="48dp" android:text="@string/iniciar_sesion" />
+            <com.google.android.material.button.MaterialButton android:id="@+id/btnRegistroDesdeLogin" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="@string/crear_cuenta" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

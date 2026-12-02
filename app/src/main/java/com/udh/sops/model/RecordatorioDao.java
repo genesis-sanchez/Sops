@@ -26,4 +26,8 @@ public interface RecordatorioDao {
 
     @Delete
     int eliminar(Recordatorio recordatorio);
+
+    @Query("SELECT recordatorios.* FROM recordatorios INNER JOIN mascotas ON mascotas.id = recordatorios.mascotaId "
+            + "WHERE recordatorios.activo = 1 AND mascotas.usuarioId = :usuarioId")
+    List<Recordatorio> obtenerActivosPorUsuario(long usuarioId);
 }

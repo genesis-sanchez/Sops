@@ -19,6 +19,7 @@ public class DetalleVisitaActivity extends BaseActivity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         prepararPantalla(R.layout.activity_detalle_visita, R.string.detalle_visita_titulo);
         visitaId = getIntent().getLongExtra(EXTRA_VISITA_ID, 0);
         if (visitaId <= 0) {
@@ -29,12 +30,13 @@ public class DetalleVisitaActivity extends BaseActivity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (isFinishing()) return;
         if (visitaId <= 0 || eliminando) return;
         new Thread(() -> {
             try {
                 SopsDatabase base = SopsDatabase.obtenerInstancia(getApplicationContext());
                 VisitaVeterinaria visita = base.visitaVeterinariaDao().obtenerPorId(visitaId);
-                Mascota mascota = visita == null ? null : base.mascotaDao().obtenerPorId(visita.getMascotaId());
+                Mascota mascota = visita == null ? null : base.mascotaDao().obtenerDeUsuario(visita.getMascotaId(), com.udh.sops.util.Sesion.usuarioId(getApplicationContext()));
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed() || eliminando) return;
                     if (visita == null || mascota == null) {

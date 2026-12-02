@@ -9,7 +9,7 @@ import androidx.sqlite.db.SupportSQLiteDatabase;
 import androidx.annotation.NonNull;
 
 @Database(entities = {Mascota.class, Vacuna.class, VisitaVeterinaria.class, Alimentacion.class, Medicamento.class, Recordatorio.class, Salud.class, Usuario.class},
-        version = 10, exportSchema = true)
+        version = 11, exportSchema = true)
 public abstract class SopsDatabase extends RoomDatabase {
     private static SopsDatabase instancia;
 
@@ -119,11 +119,19 @@ public abstract class SopsDatabase extends RoomDatabase {
         }
     };
 
+    public static final Migration MIGRACION_10_11 = new Migration(10, 11) {
+        @Override public void migrate(@NonNull SupportSQLiteDatabase base) {
+            base.execSQL("ALTER TABLE mascotas ADD COLUMN usuarioId INTEGER "
+                    + "REFERENCES usuarios(id) ON UPDATE NO ACTION ON DELETE CASCADE");
+            base.execSQL("CREATE INDEX IF NOT EXISTS index_mascotas_usuarioId ON mascotas(usuarioId)");
+        }
+    };
+
     public static synchronized SopsDatabase obtenerInstancia(Context contexto) {
         if (instancia == null) {
             instancia = Room.databaseBuilder(contexto.getApplicationContext(),
                     SopsDatabase.class, "sops.db")
-                    .addMigrations(MIGRACION_1_2, MIGRACION_2_3, MIGRACION_3_4, MIGRACION_4_5, MIGRACION_5_6, MIGRACION_6_7, MIGRACION_7_8, MIGRACION_8_9, MIGRACION_9_10).build();
+                    .addMigrations(MIGRACION_1_2, MIGRACION_2_3, MIGRACION_3_4, MIGRACION_4_5, MIGRACION_5_6, MIGRACION_6_7, MIGRACION_7_8, MIGRACION_8_9, MIGRACION_9_10, MIGRACION_10_11).build();
         }
         return instancia;
     }

@@ -19,6 +19,7 @@ public class DetalleAlimentacionActivity extends BaseActivity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         prepararPantalla(R.layout.activity_detalle_alimentacion, R.string.detalle_alimentacion_titulo);
         alimentacionId = getIntent().getLongExtra(EXTRA_ALIMENTACION_ID, 0);
         if (alimentacionId <= 0) {
@@ -29,12 +30,13 @@ public class DetalleAlimentacionActivity extends BaseActivity {
 
     @Override protected void onResume() {
         super.onResume();
+        if (isFinishing()) return;
         if (alimentacionId <= 0 || eliminando) return;
         new Thread(() -> {
             try {
                 SopsDatabase base = SopsDatabase.obtenerInstancia(getApplicationContext());
                 Alimentacion registro = base.alimentacionDao().obtenerPorId(alimentacionId);
-                Mascota mascota = registro == null ? null : base.mascotaDao().obtenerPorId(registro.getMascotaId());
+                Mascota mascota = registro == null ? null : base.mascotaDao().obtenerDeUsuario(registro.getMascotaId(), com.udh.sops.util.Sesion.usuarioId(getApplicationContext()));
                 runOnUiThread(() -> {
                     if (isFinishing() || isDestroyed() || eliminando) return;
                     if (registro == null || mascota == null) {

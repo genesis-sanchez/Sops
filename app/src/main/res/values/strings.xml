@@ -381,4 +381,14 @@
     <string name="error_confirmar_usuario">Las contraseñas no coinciden.</string>
     <string name="error_correo_repetido">Ya hay una cuenta con este correo.</string>
     <string name="error_guardar_usuario">No se pudo crear la cuenta. Intenta de nuevo.</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="confirmar_cerrar_sesion">¿Quieres cerrar tu sesión?</string>
+    <string name="error_login_campos">Completa el correo y la contraseña.</string>
+    <string name="error_login_datos">Correo o contraseña incorrectos.</string>
+    <string name="error_login">No se pudo iniciar sesión. Intenta de nuevo.</string>
+    <string name="mascotas_anteriores">Mascotas anteriores</string>
+    <string name="vincular_mascotas_mensaje">Hay mascotas guardadas antes de crear las cuentas. ¿Quieres vincularlas a esta cuenta? Se conservarán sus registros.</string>
+    <string name="vincular_mascotas">Vincular</string>
+    <string name="ahora_no">Ahora no</string>
 </resources>

@@ -28,6 +28,7 @@ public class RegistroVacunaActivity extends BaseActivity {
 
     @Override protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (isFinishing()) return;
         vacunaEditarId = getIntent().getLongExtra(EXTRA_EDITAR_VACUNA_ID, 0);
         prepararPantalla(R.layout.activity_registro_vacuna, vacunaEditarId > 0
                 ? R.string.editar_vacuna : R.string.registrar_vacuna);
