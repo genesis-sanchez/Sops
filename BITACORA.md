@@ -440,3 +440,12 @@
 **dificultad:** conservar los valores elegidos en registros anteriores.
 
 **solucion:** ajuste los textos y la carga del tipo de alimento. compila y pasa la revision de android.
+
+
+## 2 de diciembre de 2026 - colores de la app
+
+**avance:** ajuste los colores con verde suave, fondo crema y tonos tierra.
+
+**dificultad:** mantener los textos faciles de leer.
+
+**solucion:** aplique la paleta al tema y revise el contraste. el proyecto compila.
