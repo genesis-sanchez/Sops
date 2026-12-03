@@ -1,0 +1,40 @@
+SOPS - VERIFICACION DEL 3 DE DICIEMBRE DE 2026
+
+Version comprobada: codigo de 7dd3b667f3e9537d2cd60f063320b570e6d6ddd2.
+Entorno: emulador Pixel 6, Android API 37.0; Java y XML; Room 2.6.1.
+
+COMPILACION
+:app:assembleDebug :app:lintDebug --offline
+Resultado: BUILD SUCCESSFUL.
+
+RECORRIDO EN EMULADOR
+EvidenciasFinalTemporalTest.recorridoFinal
+Resultado: OK (1 test), 37.418 segundos.
+Incluye registro real de una cuenta temporal, rechazo de acceso incorrecto,
+acceso valido, asociacion de mascotas y consulta de los modulos con datos
+guardados, imagen de prueba cargada, notificacion emitida y PDF generado.
+La consulta de una mascota de otra cuenta no devolvio datos.
+
+CAPTURA DE NOTIFICACION
+AvisoCapturaTemporalTest.notificacionVisible
+Resultado: OK (1 test), 4.625 segundos.
+Se guardo una captura legible de la notificacion de Sops.
+
+PDF
+Se verifico que el documento exportado contiene Lila, datos de salud,
+la vacuna Antirrabica y el medicamento registrado.
+
+SQLITE
+01_estructura.sql y 02_datos_ejemplo.sql ejecutados sobre una base vacia.
+PRAGMA user_version: 11.
+PRAGMA integrity_check: ok.
+PRAGMA foreign_key_check: sin filas.
+Cuentas: 2. Mascotas: 3. Salud, vacunas, visitas, medicamentos,
+alimentacion y recordatorios: 1 registro en cada tabla.
+
+ALCANCE
+Estas pruebas no equivalen a comprobar todos los modelos de celular ni
+una instalacion limpia completa desde el manual. Esa comprobacion final
+sigue pendiente. No se grabo video por indicacion del usuario.
+Las cuentas y los registros temporales del emulador se retiraron al terminar.
+Los archivos temporales de pruebas no se incluyen en la entrega.

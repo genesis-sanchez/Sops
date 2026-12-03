@@ -1,0 +1,7 @@
+Registro de cuenta: correcto
+Acceso incorrecto rechazado: correcto
+Acceso valido: correcto
+Separacion entre cuentas: correcto
+Datos de todos los modulos consultados: correcto
+Notificacion emitida y cancelada: correcto
+PDF generado: correcto

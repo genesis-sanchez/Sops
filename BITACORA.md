@@ -458,3 +458,12 @@
 **dificultad:** adaptarlo a las formas de los iconos del celular.
 
 **solucion:** prepare las versiones normal, redonda y adaptable.
+
+
+## 3 de diciembre de 2026 - informe y scripts finales
+
+**avance:** prepare el informe de desarrollo y pruebas con capturas de todos los modulos y agregue los scripts de sqlite.
+
+**dificultad:** reunir evidencias actuales y comprobar que la base coincida con room.
+
+**solucion:** revise los modulos en el emulador y ejecute los scripts sobre una base vacia. deje anotados los pendientes de github. el video queda para despues.

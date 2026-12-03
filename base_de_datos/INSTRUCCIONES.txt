@@ -1,0 +1,35 @@
+SOPS - BASE DE DATOS LOCAL
+
+La aplicacion utiliza Room con SQLite. Al ejecutarla, Room crea automaticamente
+sops.db y aplica las migraciones. No necesita un servidor de base de datos.
+
+ARCHIVOS
+01_estructura.sql: tablas, indices, relaciones y metadatos de Room version 11.
+02_datos_ejemplo.sql: cuentas y registros para probar una base recien creada.
+
+CREAR UNA COPIA SQLITE DE PRUEBA
+Con SQLite instalado, desde la carpeta base_de_datos:
+  sqlite3 sops_prueba.db ".read 01_estructura.sql"
+  sqlite3 sops_prueba.db ".read 02_datos_ejemplo.sql"
+  sqlite3 sops_prueba.db "PRAGMA integrity_check; PRAGMA foreign_key_check;"
+
+El primer resultado debe ser ok; la revision de relaciones no debe devolver filas.
+Ejecutar ambos archivos una sola vez sobre una base vacia. No ejecutar los datos
+de ejemplo sobre una base que ya contenga esos identificadores.
+
+CUENTAS DE EJEMPLO
+Correo: demo.sops@example.com
+Correo: otra.sops@example.com
+Clave de ambas cuentas de prueba: Sops2026!
+Las claves almacenadas en SQL estan transformadas en el formato que usa Sops.
+
+USAR LOS DATOS EN EL EMULADOR
+La copia sops_prueba.db es independiente de la base del celular. Ejecutar el SQL
+en una computadora no instala los datos en la app. Para una demostracion sencilla,
+crear la cuenta y sus mascotas desde los formularios de Sops. Si se desea cargar
+esta copia para desarrollo, hacerlo solo en un emulador de prueba y con la app
+cerrada; no reemplazar una base con informacion que se quiera conservar.
+
+La foto no se incluye en SQL porque su direccion pertenece a cada dispositivo.
+Los consejos estan en los recursos de la app y el historial se calcula a partir
+de vacunas, visitas y medicamentos; no son tablas separadas de Room.

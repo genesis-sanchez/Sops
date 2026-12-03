@@ -1,0 +1,106 @@
+{
+  "fecha_revision": "2026-12-03",
+  "publico": true,
+  "commits_desde_25_noviembre": 18,
+  "dias_lima": [
+    "2026-12-02",
+    "2026-12-01",
+    "2026-11-25"
+  ],
+  "issues_cerrados": 0,
+  "pr_fusionados": 0,
+  "release": "hito-3",
+  "permisos_conector": "solo lectura",
+  "commits": [
+    {
+      "sha": "7dd3b66",
+      "fecha_lima": "2026-12-02",
+      "titulo": "style: agrega el icono de sops"
+    },
+    {
+      "sha": "773937b",
+      "fecha_lima": "2026-12-02",
+      "titulo": "style: ajusta los colores de sops"
+    },
+    {
+      "sha": "789efac",
+      "fecha_lima": "2026-12-02",
+      "titulo": "fix: corrige los textos de la app"
+    },
+    {
+      "sha": "3f8e6ee",
+      "fecha_lima": "2026-12-02",
+      "titulo": "feat: completa la sesion y las mascotas por cuenta"
+    },
+    {
+      "sha": "02f1c73",
+      "fecha_lima": "2026-12-02",
+      "titulo": "feat: agrega el registro de usuarios con room"
+    },
+    {
+      "sha": "8bff4d5",
+      "fecha_lima": "2026-12-02",
+      "titulo": "feat: completa la gestion de salud por mascota"
+    },
+    {
+      "sha": "154c12c",
+      "fecha_lima": "2026-12-02",
+      "titulo": "feat: guarda y muestra los datos de salud por mascota"
+    },
+    {
+      "sha": "1d97303",
+      "fecha_lima": "2026-12-01",
+      "titulo": "feat: prepara los datos de salud en room"
+    },
+    {
+      "sha": "47707a7",
+      "fecha_lima": "2026-12-01",
+      "titulo": "feat: agrega avisos para los recordatorios"
+    },
+    {
+      "sha": "cd256b9",
+      "fecha_lima": "2026-12-01",
+      "titulo": "feat: agrega edicion y eliminacion de recordatorios"
+    },
+    {
+      "sha": "105a565",
+      "fecha_lima": "2026-12-01",
+      "titulo": "feat: guarda y muestra los recordatorios por mascota"
+    },
+    {
+      "sha": "59e0c4f",
+      "fecha_lima": "2026-11-25",
+      "titulo": "feat: prepara los recordatorios en room"
+    },
+    {
+      "sha": "9a2ca51",
+      "fecha_lima": "2026-11-25",
+      "titulo": "feat: unifica el historial y permite guardar y compartir PDF"
+    },
+    {
+      "sha": "5cb5af6",
+      "fecha_lima": "2026-11-25",
+      "titulo": "feat: completa la gestion de medicamentos por mascota"
+    },
+    {
+      "sha": "74fc70d",
+      "fecha_lima": "2026-11-25",
+      "titulo": "feat: guarda y muestra los medicamentos por mascota"
+    },
+    {
+      "sha": "bd0eed9",
+      "fecha_lima": "2026-11-25",
+      "titulo": "feat: prepara los medicamentos en room"
+    },
+    {
+      "sha": "ccadd16",
+      "fecha_lima": "2026-11-25",
+      "titulo": "feat: agrega la foto de las mascotas"
+    },
+    {
+      "sha": "e630af6",
+      "fecha_lima": "2026-11-25",
+      "titulo": "feat: agrega el resumen de mascotas y cuidados pendientes en inicio"
+    }
+  ]
+}

@@ -204,3 +204,8 @@ Para ingresar se usa el correo y la contrasena de una cuenta registrada en el mi
 Si hay mascotas guardadas antes de crear las cuentas, la app pregunta si se desean vincular a la cuenta que ingresa. Al hacerlo se conservan sus vacunas, visitas, medicamentos, alimentacion y datos de salud. Si se elige **Ahora no**, se mantienen guardadas para vincularlas en otro ingreso.
 
 En los tres puntos, **Cerrar sesion** pide confirmacion y regresa al acceso. Para cambiar de cuenta, se cierra la sesion y se ingresa con el otro correo. Los avisos muestran solo recordatorios de la cuenta abierta.
+
+
+## Documentación de la entrega final
+
+El [informe de desarrollo y pruebas](documentacion/INFORME_DESARROLLO_Y_PRUEBAS.docx) incluye el plan final, las etapas del desarrollo, las pruebas y 15 capturas actuales. Los [scripts de la base de datos](base_de_datos/) corresponden a Room versión 11 y contienen datos de prueba. Las [evidencias de comprobación](evidencias/pruebas/) registran los resultados y la revisión de GitHub. El video queda para una etapa posterior.
